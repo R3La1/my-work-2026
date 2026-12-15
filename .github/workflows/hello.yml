@@ -1,0 +1,22 @@
+name: Отчёт
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сгенерировать отчёт
+        run: |
+          echo "Отчёт готов"
+          echo "## Автоматический отчёт" > report.md
+          echo "Обновлено: $(date)" >> report.md
+      - name: Сохранить отчёт
+        uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.md
